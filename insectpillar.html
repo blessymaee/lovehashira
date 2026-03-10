@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #9A0002, #EFE6DE);
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+
+.flower,
+.insect {
+    text-align: center;
+}
+
+
+.spider,
+.spiderlily {
+    width: 240px;
+    height: 250px;
+}
+
+
+h1{
+    position: absolute;
+    bottom: 630px;
+    padding: 12px 25px;
+    font-size: 35px;
+    font-weight: bold;
+    color: #EFE6DE;
+    margin-left: 165px;
+}
+
+p{
+    color: #EFE6DE;
+}
+
+button {
+    position: absolute;
+    bottom: 180px;
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: white;
+    color: #9A0002;
+    font-weight: bold;
+    margin-right: 70px;
+}
+
+button:hover {
+    background-color: #9A0002;
+    color: white;;
+}
+
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roll the dice!</title>
+</head>
+<body>
+    <div class="flower">
+    <h1>Dice Game</h1>
+    <div class="insect"></div>
+    <p>Player 1</p>
+    <img class="spider" src="images/dice1.png">
+    </div>
+
+    <div class="insect">
+    <p>Player 2</p>
+    <img class="spiderlily" src="images/dice1.png">
+    </div>
+    <br>
+    <button onclick="draw()">Roll!</button>
+    </div>
+    <script>
+        function draw() {
+
+    
+    var randomNumber1 = Math.floor(Math.random() * 6) + 1;
+    var randomNumber2 = Math.floor(Math.random() * 6) + 1;
+
+   
+    document.querySelector(".spider")
+        .setAttribute("src", "images/dice" + randomNumber1 + ".png");
+
+   
+    document.querySelector(".spiderlily")
+        .setAttribute("src", "images/dice" + randomNumber2 + ".png");
+                                                                            
+
+    if (randomNumber1 > randomNumber2) {
+        document.querySelector("h1").innerHTML = "Player 1 Wins!";
+    } 
+    else if (randomNumber2 > randomNumber1) {
+        document.querySelector("h1").innerHTML = "Player 2 Wins!";
+    } 
+    else { (randomNumber1 = randomNumber2)
+        document.querySelector("h1").innerHTML = "It's a Draw!";
+    }
+}
+    </script>
+</body>
+</html>
